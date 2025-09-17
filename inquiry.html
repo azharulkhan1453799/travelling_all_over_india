@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Inquiry Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .focus-ring:focus { outline: none; box-shadow: 0 0 0 4px rgba(244,208,63,0.12); border-color: rgba(244,208,63,1); }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+
+  <main class="w-full max-w-4xl">
+    <section class="bg-white rounded-2xl shadow-xl overflow-hidden">
+      
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-rose-600 to-pink-500 p-10 text-center">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-sm">
+          Plan your luxury getaway
+        </h1>
+        <p class="mt-2 text-white/90">
+          Tell us about your travel plans — we'll craft a personalized itinerary and quote.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form action="submit_inquiry.php" method="POST" class="p-8 grid grid-cols-1 md:grid-cols-3 gap-6" novalidate>
+
+        <!-- Left column: inputs -->
+        <div class="md:col-span-2 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Full name <span class="text-rose-600">*</span></span>
+              <input required name="name" type="text" placeholder="Ex: Rahul Sharma"
+                     class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Email <span class="text-rose-600">*</span></span>
+              <input required name="email" type="email" placeholder="you@example.com"
+                     class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Phone <span class="text-rose-600">*</span></span>
+              <input required name="phone" type="tel" placeholder="+91 98765 43210"
+                     class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Travellers</span>
+              <select name="travelers" class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring">
+                <option value="1">1 person</option>
+                <option value="2">2 persons</option>
+                <option value="3">3 persons</option>
+                <option value="4+">4+ persons</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Destination <span class="text-rose-600">*</span></span>
+              <input required name="destination" type="text" placeholder="Ex: Delhi, Agra, Jaipur"
+                     class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Start date</span>
+              <input name="start_date" type="date" class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">End date</span>
+              <input name="end_date" type="date" class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Estimated Budget (per person)</span>
+              <input name="budget" type="text" placeholder="Ex: 50,000 INR"
+                     class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-gray-700">Travel Class</span>
+              <select name="travel_class" class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business</option>
+                <option>First Class</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-gray-700">Message / Requirements</span>
+            <textarea name="message" rows="4" placeholder="Tell us any preferences — hotels, food, sightseeing..."
+                      class="mt-2 w-full rounded-lg border border-gray-200 px-4 py-3 focus-ring"></textarea>
+          </label>
+
+          <!-- Consent -->
+          <label class="flex items-start gap-3 mt-2">
+            <input type="checkbox" name="consent" required class="mt-1 focus-ring rounded" />
+            <span class="text-sm text-gray-600">I agree to the <a href="#" class="text-rose-600 underline">terms & privacy</a>.</span>
+          </label>
+        </div>
+
+        <!-- Right column: submit -->
+        <aside class="md:col-span-1 bg-gradient-to-br from-white to-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
+          <button type="submit"
+                  class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-3 rounded-lg shadow-md transition">
+            Send Inquiry
+          </button>
+        </aside>
+      </form>
+
+    </section>
+  </main>
+</body>
+</html>
